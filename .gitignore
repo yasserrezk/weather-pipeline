@@ -1,6 +1,4 @@
-
 .env
-
 
 logs/
 *.log
@@ -8,6 +6,4 @@ logs/
 __pycache__/
 *.pyc
 *.url
-
-
-
+config/airflow.cfg
