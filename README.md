@@ -130,13 +130,17 @@ Open-Meteo REST API
 ### 1 — Clone the repo
 
 ```bash
-git clone https://github.com/your-username/weather-forecast-pipeline.git
-cd weather-forecast-pipeline
+git clone https://github.com/yasserrezk/weather-pipeline.git
+cd weather-pipeline
 ```
 
-### 2 — Generate secrets
+### 2 — Create `.env` from the template
 
-Run these once and paste the output into `.env`:
+```bash
+cp .env.example .env
+```
+
+`.env.example` lists every variable the stack reads, with empty values. Fill in the two secrets below and your database settings.
 
 ```bash
 # Fernet key (Airflow connection encryption)
@@ -146,7 +150,7 @@ python -c "from cryptography.fernet import Fernet; print('FERNET_KEY=' + Fernet.
 python -c "import secrets; print('AIRFLOW__API_AUTH__JWT_SECRET=' + secrets.token_hex(32))"
 ```
 
-Your `.env` should look like:
+Your filled `.env` should look like:
 
 ```env
 FERNET_KEY=<paste here>
@@ -202,7 +206,7 @@ Find **Weather Forecast Pipeline** (`dag01`), toggle it on, then click **Trigger
 ## 📁 Project Structure
 
 ```
-weather-forecast-pipeline/
+weather-pipeline/
 ├── dags/
 │   └── dag01.py                  # Airflow DAG definition
 ├── src/
